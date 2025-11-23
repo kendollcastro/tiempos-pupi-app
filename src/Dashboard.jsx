@@ -12,7 +12,7 @@ const SalesTracker = () => {
   const [weeks, setWeeks] = useState([]); // Inicialmente vacío
 
   // Estados para los datos de los vendedores
-  const [dataGreivin, setDataGreivin] = useState({
+  const [dataTiemposPupi, setDataTiemposPupi] = useState({
     lunes: {}, martes: {}, miercoles: {}, jueves: {}, viernes: {}, sabado: {}, domingo: {},
   });
 
@@ -317,13 +317,13 @@ const SalesTracker = () => {
                                 size="sm"
                                 value={currentWeek.activeTable === 'Oscar' 
                                   ? dataOscar[day][time]?.venta || '' 
-                                  : dataGreivin[day][time]?.venta || ''}
+                                  : dataTiemposPupi[day][time]?.venta || ''}
                                 onChange={(e) => handleInputChange(
                                   day, 
                                   time, 
                                   'venta', 
                                   e.target.value, 
-                                  currentWeek.activeTable === 'Oscar' ? setDataOscar : setDataGreivin
+                                  currentWeek.activeTable === 'Oscar' ? setDataOscar : setDataTiemposPupi
                                 )}
                                 width="100px"
                               />
@@ -334,13 +334,13 @@ const SalesTracker = () => {
                                 size="sm"
                                 value={currentWeek.activeTable === 'Oscar' 
                                   ? dataOscar[day][time]?.premio || '' 
-                                  : dataGreivin[day][time]?.premio || ''}
+                                  : dataTiemposPupi[day][time]?.premio || ''}
                                 onChange={(e) => handleInputChange(
                                   day, 
                                   time, 
                                   'premio', 
                                   e.target.value, 
-                                  currentWeek.activeTable === 'Oscar' ? setDataOscar : setDataGreivin
+                                  currentWeek.activeTable === 'Oscar' ? setDataOscar : setDataTiemposPupi
                                 )}
                                 width="100px"
                               />
@@ -354,19 +354,19 @@ const SalesTracker = () => {
                       <Text fontWeight="bold">Totales del día:</Text>
                       <Flex justify="space-between">
                         <Text>Ventas: ¢{calculateTotal(
-                          currentWeek.activeTable === 'Oscar' ? dataOscar : dataGreivin, 
+                          currentWeek.activeTable === 'Oscar' ? dataOscar : dataTiemposPupi, 
                           day, 
                           'venta', 
                           currentWeek
                         )}</Text>
                         <Text>Premios: ¢{calculateTotal(
-                          currentWeek.activeTable === 'Oscar' ? dataOscar : dataGreivin, 
+                          currentWeek.activeTable === 'Oscar' ? dataOscar : dataTiemposPupi, 
                           day, 
                           'premio', 
                           currentWeek
                         )}</Text>
                         <Text>Comisión: ¢{calculateCommission(
-                          currentWeek.activeTable === 'Oscar' ? dataOscar : dataGreivin, 
+                          currentWeek.activeTable === 'Oscar' ? dataOscar : dataTiemposPupi, 
                           day, 
                           currentWeek
                         )}</Text>
@@ -383,7 +383,7 @@ const SalesTracker = () => {
                   <Box>
                     <Text fontWeight="bold">Total Ventas:</Text>
                     <Text>¢{calculateGrandTotal(
-                      currentWeek.activeTable === 'Oscar' ? dataOscar : dataGreivin, 
+                      currentWeek.activeTable === 'Oscar' ? dataOscar : dataTiemposPupi, 
                       'venta', 
                       currentWeek
                     )}</Text>
@@ -391,7 +391,7 @@ const SalesTracker = () => {
                   <Box>
                     <Text fontWeight="bold">Total Premios:</Text>
                     <Text>¢{calculateGrandTotal(
-                      currentWeek.activeTable === 'Oscar' ? dataOscar : dataGreivin, 
+                      currentWeek.activeTable === 'Oscar' ? dataOscar : dataTiemposPupi, 
                       'premio', 
                       currentWeek
                     )}</Text>
@@ -399,7 +399,7 @@ const SalesTracker = () => {
                   <Box>
                     <Text fontWeight="bold">Total Comisión:</Text>
                     <Text>¢{calculateGrandTotal(
-                      currentWeek.activeTable === 'Oscar' ? dataOscar : dataGreivin, 
+                      currentWeek.activeTable === 'Oscar' ? dataOscar : dataTiemposPupi, 
                       'comision', 
                       currentWeek
                     )}</Text>
@@ -409,7 +409,7 @@ const SalesTracker = () => {
                 <Box mt={4}>
                   <Text fontWeight="bold">Ganancia:</Text>
                   <Text>¢{calculateProfit(
-                    currentWeek.activeTable === 'Oscar' ? dataOscar : dataGreivin, 
+                    currentWeek.activeTable === 'Oscar' ? dataOscar : dataTiemposPupi, 
                     currentWeek
                   )}</Text>
                 </Box>
@@ -433,7 +433,7 @@ const SalesTracker = () => {
                 <Box mt={4}>
                   <Text fontWeight="bold">Ganancia Final:</Text>
                   <Text>¢{calculateFinalProfit(
-                    currentWeek.activeTable === 'Oscar' ? dataOscar : dataGreivin, 
+                    currentWeek.activeTable === 'Oscar' ? dataOscar : dataTiemposPupi, 
                     currentWeek
                   )}</Text>
                 </Box>

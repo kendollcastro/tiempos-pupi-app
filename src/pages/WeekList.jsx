@@ -98,8 +98,8 @@ const WeekList = () => {
                   {week.name || `Semana ${week.id}`}
                 </MenuButton>
                 <MenuList>
-                  <Link to={`/salestracker/${week.id}/greivin`}>
-                    <MenuItem>Greivin</MenuItem>
+                  <Link to={`/salestracker/${week.id}/tiempospupi`}>
+                    <MenuItem>Tiempos Pupi</MenuItem>
                   </Link>
                   <Link to={`/salestracker/${week.id}/tiempospupi3`}>
                     <MenuItem>Tiempos Pupi #3</MenuItem>

@@ -8,7 +8,7 @@ import { ChevronLeftIcon, DeleteIcon } from '@chakra-ui/icons';
 import { db } from '../firebase';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 
-const GreivinPage = () => {
+const TiemposPupiPage = () => {
   const { weekId } = useParams();
   const navigate = useNavigate();
 
@@ -41,7 +41,7 @@ const GreivinPage = () => {
   // Cargar datos desde Firestore
   useEffect(() => {
     const fetchData = async () => {
-      const docRef = doc(db, `weeks/${weekId}/data`, "Greivin");
+      const docRef = doc(db, `weeks/${weekId}/data`, "Tiempos Pupi");
       const docSnap = await getDoc(docRef);
 
       if (docSnap.exists()) {
@@ -62,7 +62,7 @@ const GreivinPage = () => {
     newData[day][time][type] = Number(value) || 0;
 
     setData(newData);
-    await setDoc(doc(db, `weeks/${weekId}/data`, "Greivin"), newData, { merge: true });
+    await setDoc(doc(db, `weeks/${weekId}/data`, "Tiempos Pupi"), newData, { merge: true });
   };
 
   // Agregar gasto/retiro
@@ -80,7 +80,7 @@ const GreivinPage = () => {
     setMovements(updatedMovements);
     setAdditionalAmount("");
 
-    await setDoc(doc(db, `weeks/${weekId}/data`, "Greivin"), { 
+    await setDoc(doc(db, `weeks/${weekId}/data`, "Tiempos Pupi"), { 
       ...data,
       movements: updatedMovements 
     }, { merge: true });
@@ -91,7 +91,7 @@ const GreivinPage = () => {
     const updatedMovements = movements.filter(movement => movement.id !== id);
     setMovements(updatedMovements);
 
-    await setDoc(doc(db, `weeks/${weekId}/data`, "Greivin"), { 
+    await setDoc(doc(db, `weeks/${weekId}/data`, "Tiempos Pupi"), { 
       ...data,
       movements: updatedMovements
     }, { merge: true });
@@ -129,7 +129,7 @@ const GreivinPage = () => {
       <Button leftIcon={<ChevronLeftIcon />} onClick={() => navigate(-1)} mb={4}>
         Volver
       </Button>
-      <Heading size="lg" mb={4}>Greivin - Semana {weekId}</Heading>
+      <Heading size="lg" mb={4}>Tiempos Pupi - Semana {weekId}</Heading>
 
       {/* Tabla de Ventas y Premios */}
       <Box overflowX="auto">
@@ -256,4 +256,4 @@ const GreivinPage = () => {
   );
 };
 
-export default GreivinPage;
+export default TiemposPupiPage;
