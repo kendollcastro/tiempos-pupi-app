@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Container, Heading, Button, Box, Menu, MenuButton, MenuList, MenuItem, IconButton, 
   Flex, Text, Modal, ModalOverlay, ModalContent, ModalHeader, ModalFooter, 
@@ -101,9 +101,9 @@ const WeekList = () => {
                   <Link to={`/salestracker/${week.id}/greivin`}>
                     <MenuItem>Greivin</MenuItem>
                   </Link>
-                  {/* <Link to={`/salestracker/${week.id}/oscar`}>
-                    <MenuItem>Oscar</MenuItem>
-                  </Link> */}
+                  <Link to={`/salestracker/${week.id}/tiempospupi3`}>
+                    <MenuItem>Tiempos Pupi #3</MenuItem>
+                  </Link>
                 </MenuList>
               </Menu>
 

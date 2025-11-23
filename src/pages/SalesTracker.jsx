@@ -1,12 +1,12 @@
 // pages/SalesTracker.jsx
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Container, Heading, Text, Button, Box } from '@chakra-ui/react';
 import { ChevronLeftIcon } from '@chakra-ui/icons';
 import { collection, getDocs } from 'firebase/firestore';
 import { db } from '../firebase';
 
-const SalesTracker = ({ user }) => {
+const SalesTracker = () => {
   const { weekId } = useParams();
   const navigate = useNavigate();
   const [weekData, setWeekData] = useState(null);

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Button, Center, VStack, Text, Image } from '@chakra-ui/react';
 import { signInWithPopup } from 'firebase/auth';
 import { auth, provider } from '../firebase';

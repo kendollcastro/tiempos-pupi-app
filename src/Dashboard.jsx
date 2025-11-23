@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   Box, Heading, Table, Thead, Tbody, Tr, Th, Td, Input, Button, Container,
-  Menu, MenuButton, MenuList, MenuItem, Text, Flex, VStack, HStack, IconButton,
+  Text, Flex, VStack, HStack, IconButton,
   Modal, ModalOverlay, ModalContent, ModalHeader, ModalFooter, ModalBody, ModalCloseButton,
   useDisclosure, FormControl, FormLabel, Select
 } from '@chakra-ui/react';
-import { ChevronDownIcon, DeleteIcon, AddIcon } from '@chakra-ui/icons';
+import { DeleteIcon, AddIcon } from '@chakra-ui/icons';
 
 const SalesTracker = () => {
   // Estado para almacenar las semanas (solo con nombre manual)

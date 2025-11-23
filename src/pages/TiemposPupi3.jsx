@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   Box, Heading, Table, Thead, Tbody, Tr, Th, Td, Input, Button, Container,
@@ -30,7 +30,7 @@ const OscarPage = () => {
   // 🔥 Cargar datos desde Firestore
   useEffect(() => {
     const fetchData = async () => {
-      const docRef = doc(db, `weeks/${weekId}/data`, "Oscar");
+      const docRef = doc(db, `weeks/${weekId}/data`, "Tiempos Pupi #3");
       const docSnap = await getDoc(docRef);
 
       if (docSnap.exists()) {
@@ -115,7 +115,7 @@ const OscarPage = () => {
       <Button leftIcon={<ChevronLeftIcon />} onClick={() => navigate(-1)} mb={4}>
         Volver
       </Button>
-      <Heading size="lg" mb={4}>Oscar - Semana {weekId}</Heading>
+      <Heading size="lg" mb={4}>Tiempos Pupi #3 - Semana {weekId}</Heading>
 
       {/* 🔥 Tabla de Ventas y Premios */}
       <Box overflowX="auto">
