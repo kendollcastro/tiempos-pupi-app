@@ -8,7 +8,7 @@ import { ChevronLeftIcon, DeleteIcon } from '@chakra-ui/icons';
 import { db } from '../firebase';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 
-const OscarPage = () => {
+const TiemposPupiTresPage = () => {
   const { weekId } = useParams();
   const navigate = useNavigate();
 
@@ -51,7 +51,7 @@ const OscarPage = () => {
     newData[day][time][type] = Number(value) || 0;
 
     setData(newData);
-    await setDoc(doc(db, `weeks/${weekId}/data`, "Oscar"), newData, { merge: true });
+    await setDoc(doc(db, `weeks/${weekId}/data`, "Tiempos Pupi #3"), newData, { merge: true });
   };
 
   // 🔥 Agregar gasto/retiro y guardar en Firestore
@@ -69,7 +69,7 @@ const OscarPage = () => {
     setMovements(updatedMovements);
     setAdditionalAmount("");
 
-    await setDoc(doc(db, `weeks/${weekId}/data`, "Oscar"), { movements: updatedMovements }, { merge: true });
+    await setDoc(doc(db, `weeks/${weekId}/data`, "Tiempos Pupi #3"), { movements: updatedMovements }, { merge: true });
   };
 
   // 🔥 Eliminar un gasto/retiro del historial y Firestore
@@ -77,7 +77,7 @@ const OscarPage = () => {
     const updatedMovements = movements.filter(movement => movement.id !== id);
     setMovements(updatedMovements);
 
-    await setDoc(doc(db, `weeks/${weekId}/data`, "Oscar"), { movements: updatedMovements }, { merge: true });
+    await setDoc(doc(db, `weeks/${weekId}/data`, "Tiempos Pupi #3"), { movements: updatedMovements }, { merge: true });
   };
 
   // 🔥 Cálculo de totales por día
@@ -242,4 +242,4 @@ const OscarPage = () => {
   );
 };
 
-export default OscarPage;
+export default TiemposPupiTresPage;
